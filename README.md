@@ -1,62 +1,56 @@
 # HS Code Check: n8n + Claude
 
-Reads an Excel product list and shows which HS codes look wrong, **before** the goods go to customs. Plain code checks the rules, Claude compares each description with its code, and a customs specialist makes the decision. All data in this repository is fake.
+**Developed by [Teymur Adigozalov](https://github.com/TimMerlo)**, customs and logistics specialist
+
+Type a product description and its HS code, and the tool says if the code **looks correct**, **looks wrong** or is **not sure**, with the reason and the codes to check. All data in this repository is fake.
+
+![The page](docs/page.png)
 
 ## The problem
 
-Product lists grow over many years and many people. The same kind of part gets different codes, old codes stay after a tariff change, and bolts or bearings are declared as "aircraft parts" because they fly on an aircraft. A wrong code can mean a wrong duty, a held shipment or a penalty. Checking hundreds of rows by hand is slow.
+The same kind of part gets different codes, old codes stay after a tariff change, and bolts or bearings are declared as "aircraft parts" because they fly on an aircraft. A wrong code can mean a wrong duty, a held shipment or a penalty.
 
-## The solution
+## How it works
 
-1. A form takes an Excel file with the columns Part No, Description and HS Code.
-2. **Code checks the rules:**
-   - missing codes and codes with a wrong number of digits (for example, a digit lost in Excel),
-   - old codes deleted in HS 2022, for example 8803 (now 8807),
-   - fasteners, seals, bearings, valves, electrical goods and instruments coded as aircraft parts in 8807 (Section XVII Note 2 excludes them),
-   - one part number with two codes, and similar products with different codes,
-   - descriptions that are too general, such as "spare parts".
-3. **Claude compares each description with its code** and says fits, doubtful or wrong, with a short reason and headings to check.
-4. The result page lists only the rows that need a look.
+1. **Type one product or up to 30.** Each product has its own card. Without a code, the tool suggests one.
+2. **The code is looked up live** in the official US tariff (hts.usitc.gov). The first 6 digits follow the international HS. A code that does not exist, such as the old 8803, is marked as wrong.
+3. **Fixed rules** check the number of digits and the goods that Section XVII Note 2 keeps out of aircraft parts (8807): fasteners, seals, bearings, valves, electrical goods and instruments.
+4. **Claude chooses the best code itself**, compares it with the given code and explains the difference.
+5. **Code has the last word.** Suggested codes are shown only if they exist in the official tariff. If Claude contradicts itself, the answer is "not sure".
 
-![Result page](docs/result_page.png)
-
-## Design choices
-
-- **AI never sets a code.** Its answer is always a warning, never an error.
-- **Claude's answers are checked by code.** Headings outside the reference list are marked, and rows without an answer are reported.
-- **Never silent.** If Claude is not available, the rule checks are still shown, with a clear note.
+There is also an Excel version for long lists (`/form/hs-check`). It uses a fixed list of 61 aviation codes and also finds similar products with different codes.
 
 ## Try it
 
-1. Import `n8n/HS_Code_Audit_workflow.json` into n8n and connect an Anthropic API credential.
-2. Activate the workflow, open `/form/hs-check` and upload `sample/product_list_demo.xlsx`.
+1. Import `n8n/HS_Code_Page_workflow.json` into n8n, connect an Anthropic API credential in **Ask Claude**, and publish the workflow.
+2. Open `/webhook/hs-codes` on your n8n address.
+3. For the Excel version, import `n8n/HS_Code_Audit_workflow.json` and use `sample/product_list_demo.xlsx`.
 
-Offline test of the rules: `node tests/run_checks.js`. After a change in `n8n/checks.js` or in the reference list, run `python3 n8n/build_workflow.py`.
+Offline tests: `node tests/run_page_checks.js` and `node tests/run_checks.js`.
 
 ## Results
 
-Real runs with Claude Haiku 5.5 on three fake lists:
+Real runs of the page with Claude Haiku 5.5, ten products at a time, each list tested twice:
 
-| List | Rows | Wrong rows | Found | False alarms |
+| List | Products | Wrong or unclear | Found | False alarms |
 |---|---|---|---|---|
-| 1, used while building (final version) | 34 | 12 | 12 | 0 |
-| 2, before the improvement | 18 | 6 | **4** | 1 |
-| 2, after the improvement | 18 | 6 | 6 | 0 |
-| 3, new list, first run | 18 | 7 | 7 | 0 |
-| 3, new list, second run | 18 | 7 | 7 | 1 |
+| 1, aviation | 34 | 12 | 12 and 12 | 0 and 0 |
+| 2, aviation, messy wording | 18 | 6 | 6 and 6 | 0 and 0 |
+| 3, aviation | 18 | 7 | **6** and 7 | 1 and 0 |
+| 4, everyday goods and aviation, new list | 20 | 7 | 7 and 7 | 0 and 0 |
 
-List 2 showed that Claude needs to see the neighbouring codes, so it now gets the full reference list. List 3 was written after that change. Claude's part took 9 to 15 seconds per list in these runs.
+"Found" means the answer was "looks wrong" or "not sure". Lists 1 to 3 were used while building. List 4 was written after the last change to the logic. The missed product was a rubber hose without fittings that had the code for hoses with fittings. Most checks took 10 to 25 seconds.
 
 ## Limits
 
 - The lists are small, and the author of the tool also wrote the mistakes.
-- The reference list has only **61 codes** common in aviation. All 61 were checked against the US tariff (hts.usitc.gov) in December 2026. Other codes are marked "not in the reference list". Real use needs the full HS list.
+- AI answers can change a little between runs, and a wrong code can sometimes look correct.
 - Only the first 6 digits are checked. National digits are different in every country.
-- AI answers can change a little between runs.
-- Product descriptions are sent to the Claude API. Get your company's permission before you use real data.
+- Descriptions are sent to the Claude API, and the 4-digit headings to the US tariff site. Get your company's permission before you use real data.
+- The page has no login. Keep it on your own computer or add protection before you put it on a server.
 
-This is a review tool, not a customs ruling.
+This is a review tool, not a customs ruling. A customs specialist decides the final code.
 
 ---
 
-Developed by **Teymur Adigozalov** · [GitHub profile](https://github.com/TimMerlo)
+**Developed by Teymur Adigozalov** · [GitHub](https://github.com/TimMerlo) · [LinkedIn](https://www.linkedin.com/in/teymur-adigozalov-549376233/)
