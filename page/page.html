@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- HS code check. Developed by Teymur Adigozalov (github.com/TimMerlo) -->
+<html lang="en"><head><meta name="author" content="Teymur Adigozalov"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HS code check by Teymur Adigozalov</title>
+<style>
+:root{--ink:#172033;--soft:#5b6780;--line:#d9dfea;--bg:#f4f6fa;--main:#1f5fbf;--ok:#1b7a45;--okbg:#e8f5ed;--bad:#b3261e;--badbg:#fcebea;--mid:#8a5a00;--midbg:#fdf3dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:36px 18px 60px}h1{font-size:28px;margin:0 0 6px}p.by{margin:0 0 14px;color:var(--main)}p.lead{color:var(--soft);margin:0 0 24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.top b{font-size:15px}
+.row{display:grid;grid-template-columns:1fr 170px;gap:12px}label{display:block;font-size:13px;color:var(--soft)}
+input{width:100%;font:inherit;color:inherit;padding:10px 12px;border:1px solid #b9c3d5;border-radius:8px;margin-top:4px;background:#fff}
+input:focus,button:focus-visible{outline:3px solid #a9c6f3;outline-offset:1px;border-color:var(--main)}input.miss{border-color:var(--bad)}
+button{font:inherit;cursor:pointer;border-radius:8px;padding:11px 18px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.x{border:0;background:none;color:var(--soft);padding:4px 8px;font-size:14px}.x:hover{color:var(--bad)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.go{background:var(--main);border-color:var(--main);color:#fff;font-weight:600}button:disabled{opacity:.55;cursor:default}
+.res{margin-top:14px;border-radius:9px;padding:12px 14px;font-size:15px;overflow-wrap:anywhere}.res h2{font-size:17px;margin:0 0 6px}.res p{margin:5px 0}.res ul{margin:4px 0 0;padding-left:20px}
+.correct{background:var(--okbg)}.correct h2{color:var(--ok)}.wrong{background:var(--badbg)}.wrong h2{color:var(--bad)}.unsure,.nocode{background:var(--midbg)}.unsure h2,.nocode h2{color:var(--mid)}
+#msg{margin:16px 0 0;min-height:24px}.foot{color:var(--soft);font-size:13px;margin-top:26px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.actions button{flex:1 1 100%}}
+</style></head><body><main>
+<h1>HS code check</h1>
+<p class="by">Developed by <strong>Teymur Adigozalov</strong></p>
+<p class="lead">Type a product description and its HS code. Add as many products as you need, up to 30.</p>
+<div id="cards"></div>
+<div class="actions"><button type="button" id="add">+ Add product</button><button type="button" id="go" class="go">Check codes</button></div>
+<p id="msg" role="status" aria-live="polite"></p>
+<p class="foot">Only the first 6 digits are checked, because the other digits differ by country. If you leave the code empty, the tool suggests one. This is advice, not a customs ruling: a customs specialist decides the final code. Descriptions are sent to the Claude API, so do not type confidential data.</p>
+<p class="foot">Developed by <strong>Teymur Adigozalov</strong> · <a href="https://github.com/TimMerlo" target="_blank" rel="noopener">github.com/TimMerlo</a></p>
+</main><script>
+const MAX=30,$=s=>document.querySelector(s),cards=$('#cards'),msg=$('#msg');
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
+function renumber(){const all=[...cards.children];all.forEach((c,i)=>{c.querySelector('b').textContent='Product '+(i+1);c.querySelector('.x').hidden=all.length===1});$('#add').disabled=all.length>=MAX}
+function add(focus){const c=el('section',null,'card'),t=el('div',null,'top'),x=el('button','Remove','x');x.type='button';x.onclick=()=>{c.remove();renumber()};t.append(el('b'),x);
+ const r=el('div',null,'row');for(const [n,l,p,m] of [['d','Description','Ball bearing, steel, for wheel hub',500],['h','HS code','8482.10',20]]){const lb=el('label',l),i=el('input');i.className=n;i.placeholder='e.g. '+p;i.maxLength=m;i.autocomplete='off';
+  i.oninput=()=>{i.classList.remove('miss');const o=c.querySelector('.res');if(o)o.remove()};i.onkeydown=e=>{if(e.key==='Enter')check()};lb.append(i);r.append(lb)}
+ c.append(t,r);cards.append(c);renumber();if(focus)c.querySelector('.d').focus()}
+function show(c,r){const b=el('div',null,'res '+r.status);b.append(el('h2',{correct:'✅ Looks correct',wrong:'❌ Looks wrong',unsure:'⚠️ Not sure',nocode:'🔎 No code given'}[r.status]));
+ if(r.code_text)b.append(el('p',r.code+' means: '+r.code_text));for(const t of r.reasons)b.append(el('p',t));
+ if(r.suggestions.length){b.append(el('p',r.status==='correct'?'Also possible:':'Codes to check:'));const u=el('ul');for(const s of r.suggestions)u.append(el('li',s.code+': '+s.text));b.append(u)}c.append(b)}
+let busy=false;
+async function check(){if(busy)return;document.querySelectorAll('.res').forEach(e=>e.remove());const used=[],items=[];let miss=null;
+ for(const c of cards.children){const d=c.querySelector('.d'),h=c.querySelector('.h');if(!d.value.trim()&&!h.value.trim())continue;if(!d.value.trim()){d.classList.add('miss');miss=miss||d;continue}used.push(c);items.push({description:d.value.trim(),hs_code:h.value.trim()})}
+ if(miss){msg.textContent='Please add a description. The tool cannot check a code without it.';miss.focus();return}
+ if(!items.length){msg.textContent='Please type at least one product.';cards.querySelector('.d').focus();return}
+ busy=true;document.querySelectorAll('button,input').forEach(b=>b.disabled=true);msg.textContent='Checking '+items.length+(items.length===1?' product':' products')+'. This usually takes 10 to 30 seconds...';
+ try{const r=await fetch('hs-codes-run',{method:'POST',body:new URLSearchParams({payload:JSON.stringify(items)})});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.results))throw 0;
+  j.results.forEach((x,i)=>show(used[i],x));const n=s=>j.results.filter(x=>x.status===s).length;
+  msg.textContent=[[n('correct'),'look correct'],[n('wrong'),'look wrong'],[n('unsure'),'not sure'],[n('nocode'),'without a code']].filter(a=>a[0]).map(a=>a.join(' ')).join(', ')+'.'+(j.note?' '+j.note:'')}
+ catch(e){msg.textContent='The check did not work. Make sure n8n is running, then try again.'}
+ busy=false;document.querySelectorAll('button,input').forEach(b=>b.disabled=false);renumber()}
+$('#add').onclick=()=>add(true);$('#go').onclick=check;add(true);
+</script></body></html>
