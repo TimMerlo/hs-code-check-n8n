@@ -1,4 +1,5 @@
 // --- checks (start) ---
+// Developed by Teymur Adigozalov (github.com/TimMerlo)
 // Rules that need no AI. Every finding names the row, the problem and the reason.
 function auditRules(rows, reference) {
   const RETIRED = { '8803': 'heading 8803 was deleted in HS 2022; aircraft parts are now in heading 8807',

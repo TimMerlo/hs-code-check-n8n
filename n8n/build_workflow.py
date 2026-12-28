@@ -1,3 +1,4 @@
+# Developed by Teymur Adigozalov (github.com/TimMerlo)
 # Generates HS_Code_Audit_workflow.json from checks.js and the reference list. Usage: python3 n8n/build_workflow.py
 import csv, json, pathlib, uuid
 here = pathlib.Path(__file__).parent
@@ -47,13 +48,13 @@ if (!Array.isArray(ai)) out.push('\u2753 The AI check did not work this time. On
 else if (merged.unanswered.length) out.push(`\u2753 The AI gave no answer for rows ${merged.unanswered.join(', ')}. Check them by hand.`, '');
 for (const [row, list] of byRow) { const i = items.find(x => x.row === row);
   out.push(`<b>Row ${row}: ${esc(i.part_no)}, ${esc(i.description)} (${esc(i.raw || 'no code')})</b>`, ...list.map(f => `${f.severity === 'error' ? '\u274c' : '\u26a0\ufe0f'} ${esc(f.msg)}`), ''); }
-out.push('This is a review list, not a ruling. A customs specialist decides the final code.');
+out.push('This is a review list, not a ruling. A customs specialist decides the final code.', '', '<b>Developed by Teymur Adigozalov</b>');
 return [{ json: { rows: items.length, rows_to_check: byRow.size, errors, warnings: merged.findings.length - errors, ai_ok: Array.isArray(ai), unanswered: merged.unanswered, findings: merged.findings, usage: resp.usage || null, completion_text: out.join('\n') } }];
 '''
 nid = lambda: str(uuid.uuid4())
 def node(name, typ, ver, params, **kw): return {'parameters': params, 'id': nid(), 'name': name, 'type': 'n8n-nodes-base.' + typ, 'typeVersion': ver, **kw}
 nodes = [
-  node('Product list form', 'formTrigger', 2.3, {'formTitle': 'HS code check', 'formDescription': 'Upload an Excel list with the columns Part No, Description and HS Code. The tool lists the codes that look wrong. A customs specialist makes the decision.',
+  node('Product list form', 'formTrigger', 2.3, {'formTitle': 'HS code check', 'formDescription': 'Upload an Excel list with the columns Part No, Description and HS Code. The tool lists the codes that look wrong. A customs specialist makes the decision. Developed by Teymur Adigozalov.',
     'formFields': {'values': [{'fieldLabel': 'Product list', 'fieldType': 'file', 'acceptFileTypes': '.xlsx', 'multipleFiles': False, 'requiredField': True}]},
     'options': {'path': 'hs-check', 'appendAttribution': False, 'buttonLabel': 'Check codes'}}, webhookId='5b2f8c14-6d3a-4e97-8f05-a1c7e3d92b46'),
   node('Read Excel file', 'extractFromFile', 1, {'operation': 'xlsx', 'binaryPropertyName': 'Product_list', 'options': {}}),
@@ -66,6 +67,7 @@ nodes = [
 ]
 for k, n in enumerate(nodes): n['position'] = [(k % 3) * 260, (k // 3) * 220]
 names = [n['name'] for n in nodes]
+nodes.append(node('About', 'stickyNote', 1, {'content': '## HS Code Check (Excel)\n**Developed by Teymur Adigozalov**\ngithub.com/TimMerlo', 'height': 140, 'width': 380}, position=[0, -190]))
 wf = {'name': 'HS Code Check', 'id': 'HsCodeCheck00001', 'nodes': nodes, 'connections': {a: {'main': [[{'node': b, 'type': 'main', 'index': 0}]]} for a, b in zip(names, names[1:])}, 'settings': {'executionOrder': 'v1'}, 'active': False}
 (here / 'HS_Code_Audit_workflow.json').write_text(json.dumps(wf, indent=2, ensure_ascii=True))
 print('written', len(nodes), 'nodes,', len(ref), 'codes')
