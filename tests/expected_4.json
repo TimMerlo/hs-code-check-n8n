@@ -1,0 +1,142 @@
+[
+ {
+  "row": 1,
+  "description": "Cotton T-shirt, knitted, for men",
+  "hs_code": "6109.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 2,
+  "description": "Polyester T-shirt, knitted",
+  "hs_code": "6109.10",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 3,
+  "description": "Smartphone, 128 GB",
+  "hs_code": "8517.13",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 4,
+  "description": "Green tea in 100 g bags",
+  "hs_code": "0902.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 5,
+  "description": "Black tea in 100 g bags",
+  "hs_code": "0902.10",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 6,
+  "description": "Wooden office desk",
+  "hs_code": "9403.30",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 7,
+  "description": "Metal office desk",
+  "hs_code": "9403.30",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 8,
+  "description": "Bicycle, without motor",
+  "hs_code": "8712.00",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 9,
+  "description": "Electric kettle, household",
+  "hs_code": "8516.79",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 10,
+  "description": "Umbrella, folding, telescopic shaft",
+  "hs_code": "6601.91",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 11,
+  "description": "Toothbrush, manual",
+  "hs_code": "9603.21",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 12,
+  "description": "Red wine in 0.75 litre bottles",
+  "hs_code": "2204.29",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 13,
+  "description": "Fresh bananas, Cavendish",
+  "hs_code": "0803.10",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 14,
+  "description": "Laser printer, single function, connects to a computer",
+  "hs_code": "8443.32",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 15,
+  "description": "Wrist watch, quartz, mechanical display only, steel case",
+  "hs_code": "9102.11",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 16,
+  "description": "Aircraft propeller blade",
+  "hs_code": "8807.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 17,
+  "description": "Helicopter tail rotor gearbox bearing, cylindrical roller",
+  "hs_code": "8482.10",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 18,
+  "description": "Fuselage access door, aluminium",
+  "hs_code": "8807.30",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 19,
+  "description": "Aircraft tyre, new",
+  "hs_code": "4011.20",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 20,
+  "description": "Landing gear shock absorber",
+  "hs_code": "8807.20",
+  "rules": [],
+  "ai": 0
+ }
+]

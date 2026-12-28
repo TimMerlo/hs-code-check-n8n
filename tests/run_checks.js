@@ -1,3 +1,4 @@
+// Developed by Teymur Adigozalov (github.com/TimMerlo)
 // Offline test of the rule checks taken from the built workflow (no n8n, no Claude). Usage: node tests/run_checks.js
 const fs = require('fs'), path = require('path');
 const wf = JSON.parse(fs.readFileSync(path.join(__dirname, '../n8n/HS_Code_Audit_workflow.json'), 'utf8'));

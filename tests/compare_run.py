@@ -1,3 +1,4 @@
+# Developed by Teymur Adigozalov (github.com/TimMerlo)
 # Compares one real n8n run (exported findings JSON) with the answer key. Usage: python3 tests/compare_run.py result.json [expected_2.json]
 import json, pathlib, sys
 key = {k['row']: k for k in json.load(open(pathlib.Path(__file__).parent / (sys.argv[2] if len(sys.argv) > 2 else 'expected.json')))}
