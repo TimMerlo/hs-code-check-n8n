@@ -1,0 +1,128 @@
+[
+ {
+  "row": 2,
+  "description": "SPRING, HELICAL COMPRESSION, STEEL",
+  "hs_code": "7320.20",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 3,
+  "description": "SPRING, HELICAL EXTENSION, STEEL",
+  "hs_code": "7326.90",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 4,
+  "description": "LANDING GEAR AXLE",
+  "hs_code": "8807.30",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 5,
+  "description": "NOSE GEAR DRAG BRACE",
+  "hs_code": "8807.20",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 6,
+  "description": "HOSE, RUBBER, TEXTILE REINFORCED, NO FITTINGS",
+  "hs_code": "4009.32",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 7,
+  "description": "HOSE, RUBBER, WIRE BRAID, NO FITTINGS",
+  "hs_code": "4009.21",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 8,
+  "description": "TUBE FITTING, ELBOW, ALUMINIUM",
+  "hs_code": "7609.00",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 9,
+  "description": "AIRSPEED INDICATOR",
+  "hs_code": "9014.20",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 10,
+  "description": "PNEUMATIC TYRE, NEW, AIRCRAFT NOSE WHEEL",
+  "hs_code": "4012.13",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 11,
+  "description": "STARTER BATTERY, LEAD-ACID, SEALED, NOT FOR PISTON ENGINE STARTING",
+  "hs_code": "8507.20",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 12,
+  "description": "PRESSURE REDUCING VALVE, OXYGEN SYSTEM",
+  "hs_code": "8481.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 13,
+  "description": "CHECK VALVE, PNEUMATIC DUCT",
+  "hs_code": "8481.40",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 14,
+  "description": "DME INTERROGATOR, RADIO NAVIGATION",
+  "hs_code": "8526.91",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 15,
+  "description": "AILERON ASSEMBLY",
+  "hs_code": "8807.30",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 16,
+  "description": "MECHANICAL SEAL, PUMP SHAFT",
+  "hs_code": "8484.10",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 17,
+  "description": "AIRCRAFT SEAT TRACK COVER, PLASTIC",
+  "hs_code": "9401.10",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 18,
+  "description": "HUB, PROPELLER",
+  "hs_code": "8807.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 19,
+  "description": "RIVET, BLIND, STEEL",
+  "hs_code": "7318.23",
+  "rules": [],
+  "ai": 0
+ }
+]

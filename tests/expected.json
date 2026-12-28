@@ -1,0 +1,295 @@
+[
+ {
+  "row": 2,
+  "part_no": "HX-1001",
+  "description": "Bolt, hex head, steel, 1/4-28",
+  "hs_code": "7318.15",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 3,
+  "part_no": "HX-1002",
+  "description": "Bolt, hex head, steel, 5/16-24",
+  "hs_code": "8807.30",
+  "rules": [
+   "note2",
+   "similar"
+  ],
+  "ai": 1
+ },
+ {
+  "row": 4,
+  "part_no": "HX-1010",
+  "description": "Nut, self-locking, steel",
+  "hs_code": "7318.16",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 5,
+  "part_no": "HX-1015",
+  "description": "Washer, flat, steel",
+  "hs_code": "7318.22",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 6,
+  "part_no": "HX-1020",
+  "description": "Rivet, solid, aluminium",
+  "hs_code": "7616.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 7,
+  "part_no": "HX-1030",
+  "description": "Bolt, hex head, titanium",
+  "hs_code": "8108.90",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 8,
+  "part_no": "RS-2001",
+  "description": "O-ring, rubber, fuel system",
+  "hs_code": "4016.93",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 9,
+  "part_no": "RS-2002",
+  "description": "O-ring, rubber, hydraulic system",
+  "hs_code": "8484.10",
+  "rules": [
+   "similar"
+  ],
+  "ai": 1
+ },
+ {
+  "row": 10,
+  "part_no": "RS-2010",
+  "description": "Hose assembly, rubber, steel braided, with fittings",
+  "hs_code": "4009.22",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 11,
+  "part_no": "TY-3001",
+  "description": "Tyre, main wheel, new, pneumatic, aircraft",
+  "hs_code": "4011.30",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 12,
+  "part_no": "TY-3002",
+  "description": "Tyre, nose wheel, retreaded, aircraft",
+  "hs_code": "4012.13",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 13,
+  "part_no": "LG-4001",
+  "description": "Main landing gear strut",
+  "hs_code": "8803.20",
+  "rules": [
+   "retired"
+  ],
+  "ai": null
+ },
+ {
+  "row": 14,
+  "part_no": "AF-4002",
+  "description": "Wing flap panel, composite",
+  "hs_code": "8807.30",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 15,
+  "part_no": "AF-4003",
+  "description": "Propeller, four blades",
+  "hs_code": "8807.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 16,
+  "part_no": "AF-4004",
+  "description": "Cockpit windshield, laminated safety glass",
+  "hs_code": "",
+  "rules": [
+   "missing"
+  ],
+  "ai": null
+ },
+ {
+  "row": 17,
+  "part_no": "BR-5001",
+  "description": "Ball bearing, wheel hub",
+  "hs_code": "8482.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 18,
+  "part_no": "BR-5002",
+  "description": "Ball bearing, flap actuator",
+  "hs_code": "8807.30",
+  "rules": [
+   "note2"
+  ],
+  "ai": 1
+ },
+ {
+  "row": 19,
+  "part_no": "BR-5003",
+  "description": "Ball bearing, fuel pump",
+  "hs_code": "84821",
+  "rules": [
+   "format"
+  ],
+  "ai": null
+ },
+ {
+  "row": 20,
+  "part_no": "VL-6001",
+  "description": "Check valve, fuel line",
+  "hs_code": "8481.30",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 21,
+  "part_no": "EN-6002",
+  "description": "Spark plug, piston engine",
+  "hs_code": "8511.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 22,
+  "part_no": "EL-7001",
+  "description": "Battery, nickel-cadmium, 24 V",
+  "hs_code": "8507.30",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 23,
+  "part_no": "EL-7002",
+  "description": "Battery, lithium-ion, 28 V",
+  "hs_code": "8507.30",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 24,
+  "part_no": "EL-7010",
+  "description": "Wiring harness, cabin",
+  "hs_code": "8544.30",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 25,
+  "part_no": "EL-7011",
+  "description": "LED lamp, reading light",
+  "hs_code": "8539.50",
+  "rules": [
+   "retired"
+  ],
+  "ai": null
+ },
+ {
+  "row": 26,
+  "part_no": "IN-8001",
+  "description": "Altimeter, barometric",
+  "hs_code": "9014.20",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 27,
+  "part_no": "IN-8002",
+  "description": "Oil pressure gauge",
+  "hs_code": "9026.20",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 28,
+  "part_no": "CB-9001",
+  "description": "Passenger seat, economy class, aircraft",
+  "hs_code": "9401.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 29,
+  "part_no": "CB-9002",
+  "description": "Life vest, passenger, inflatable",
+  "hs_code": "6307.20",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 30,
+  "part_no": "CB-9003",
+  "description": "Fire extinguisher, portable, cabin",
+  "hs_code": "8424.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 31,
+  "part_no": "CB-9004",
+  "description": "Aircraft spare parts",
+  "hs_code": "8807.30",
+  "rules": [
+   "vague"
+  ],
+  "ai": null
+ },
+ {
+  "row": 32,
+  "part_no": "EN-1101",
+  "description": "Turbine blade, turbofan engine",
+  "hs_code": "8411.91",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 33,
+  "part_no": "EN-1102",
+  "description": "Compressor blade, turbofan engine",
+  "hs_code": "8807.30",
+  "rules": [
+   "similar"
+  ],
+  "ai": 1
+ },
+ {
+  "row": 34,
+  "part_no": "EN-1103",
+  "description": "Fuel pump, turbofan engine",
+  "hs_code": "7326.90",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 35,
+  "part_no": "HX-1010",
+  "description": "Nut, self-locking, steel",
+  "hs_code": "7318.15",
+  "rules": [
+   "same_part"
+  ],
+  "ai": 1
+ }
+]

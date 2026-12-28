@@ -1,0 +1,128 @@
+[
+ {
+  "row": 2,
+  "description": "SCREW MACH PAN HD CRES 10-32",
+  "hs_code": "7318.15",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 3,
+  "description": "PIN COTTER STL",
+  "hs_code": "7318.24",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 4,
+  "description": "WASHER LOCK SPRING STL",
+  "hs_code": "7318.22",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 5,
+  "description": "PACKING PREFORMED (O-RING), NITRILE RUBBER",
+  "hs_code": "4016.93",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 6,
+  "description": "GASKET, EXHAUST, METAL SHEET WITH GRAPHITE LAYER",
+  "hs_code": "8484.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 7,
+  "description": "HYD RELIEF VALVE, SAFETY",
+  "hs_code": "8481.40",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 8,
+  "description": "ROLLER BRG, TAPERED, MAIN WHEEL",
+  "hs_code": "8482.10",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 9,
+  "description": "ACTUATOR CYL, LINEAR, HYDRAULIC, FLAP",
+  "hs_code": "8412.21",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 10,
+  "description": "ACTUATOR CYL, LINEAR, HYDRAULIC, SPOILER",
+  "hs_code": "8807.30",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 11,
+  "description": "STATIC INVERTER 28VDC/115VAC",
+  "hs_code": "8504.40",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 12,
+  "description": "TOGGLE SWITCH, COCKPIT PANEL, 28 V",
+  "hs_code": "8536.50",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 13,
+  "description": "WEATHER RADAR ANTENNA UNIT AND TRANSCEIVER",
+  "hs_code": "8526.10",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 14,
+  "description": "ILS/VOR NAVIGATION RECEIVER",
+  "hs_code": "9014.20",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 15,
+  "description": "HELICOPTER MAIN ROTOR BLADE",
+  "hs_code": "8807.30",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 16,
+  "description": "BRAKE ASSY, MAIN LANDING GEAR",
+  "hs_code": "8807.20",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 17,
+  "description": "SEALANT, POLYSULFIDE, FUEL TANK",
+  "hs_code": "3506.91",
+  "rules": [],
+  "ai": 1
+ },
+ {
+  "row": 18,
+  "description": "ELEVATOR TRIM TAB, ALUMINIUM",
+  "hs_code": "8807.30",
+  "rules": [],
+  "ai": 0
+ },
+ {
+  "row": 19,
+  "description": "FUSELAGE SKIN PANEL",
+  "hs_code": "8807.30",
+  "rules": [],
+  "ai": 0
+ }
+]
