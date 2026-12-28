@@ -1,4 +1,5 @@
-# Third fake list, written after the last change to the tool. The tool was NOT changed after seeing its results.
+# Developed by Teymur Adigozalov (github.com/TimMerlo)
+# Third fake list, written after the last change to the tool. It was used for testing while the page version was built.
 import json, pathlib
 from openpyxl import Workbook
 R = [ # part, description, code, 1 = the code is wrong or needs a look
@@ -14,5 +15,6 @@ R = [ # part, description, code, 1 = the code is wrong or needs a look
 ]
 here = pathlib.Path(__file__).parent; wb = Workbook(); ws = wb.active; ws.append(['Part Number','Description','HS Code'])
 for r in R: ws.append(r[:3])
+wb.properties.creator = 'Teymur Adigozalov'
 wb.save(here / 'product_list_demo_3.xlsx')
 (here.parent / 'tests' / 'expected_3.json').write_text(json.dumps([{'row': k + 2, 'description': r[1], 'hs_code': r[2], 'rules': [], 'ai': r[3]} for k, r in enumerate(R)], indent=1))

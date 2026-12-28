@@ -1,3 +1,4 @@
+# Developed by Teymur Adigozalov (github.com/TimMerlo)
 # Fake product list with planted mistakes. Also writes tests/expected.json: the answer key, decided before any test run.
 import json, pathlib
 from openpyxl import Workbook
@@ -44,6 +45,7 @@ wb = Workbook(); ws = wb.active; ws.title = 'Products'; ws.append(['Part No','De
 for c in ws[1]: c.font = Font(bold=True)
 for r in R: ws.append(r[:3])
 for col, w in zip('ABC', (12, 55, 12)): ws.column_dimensions[col].width = w
+wb.properties.creator = 'Teymur Adigozalov'
 wb.save(here / 'product_list_demo.xlsx')
 key = [{'row': k + 2, 'part_no': r[0], 'description': r[1], 'hs_code': r[2], 'rules': sorted(r[3]), 'ai': r[4]} for k, r in enumerate(R)]
 (here.parent / 'tests' / 'expected.json').write_text(json.dumps(key, indent=1))

@@ -1,3 +1,4 @@
+# Developed by Teymur Adigozalov (github.com/TimMerlo)
 # Second fake list: other products and messier wording. Its first result (4 of 6) led to one improvement of the tool.
 import json, pathlib
 from openpyxl import Workbook
@@ -14,5 +15,6 @@ R = [ # part, description, code, 1 = the code is wrong or needs a look
 ]
 here = pathlib.Path(__file__).parent; wb = Workbook(); ws = wb.active; ws.append(['Part Number','Description','HS Code'])
 for r in R: ws.append(r[:3])
+wb.properties.creator = 'Teymur Adigozalov'
 wb.save(here / 'product_list_demo_2.xlsx')
 (here.parent / 'tests' / 'expected_2.json').write_text(json.dumps([{'row': k + 2, 'description': r[1], 'hs_code': r[2], 'rules': [], 'ai': r[3]} for k, r in enumerate(R)], indent=1))
