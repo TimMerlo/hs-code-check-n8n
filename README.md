@@ -28,6 +28,12 @@ There is also an Excel version for long lists (`/form/hs-check`). It uses a fixe
 
 Offline tests: `node tests/run_page_checks.js` and `node tests/run_checks.js`.
 
+## Windows
+
+Download [HS_Code_Check_Windows.zip](windows/HS_Code_Check_Windows.zip), unzip the whole folder and run `1_install.bat`, then `2_start.bat`. The steps are in `README_WINDOWS.txt`. You need Node.js 24 and your own Anthropic API key.
+
+The n8n steps of the installer were tested in an empty n8n on a Mac. The `.bat` files have **not been tested on a real Windows PC yet**.
+
 ## Results
 
 Real runs of the page with Claude Haiku 5.5, ten products at a time, each list tested twice:
